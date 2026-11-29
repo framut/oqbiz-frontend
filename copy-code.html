@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OQ Biz — Copy Verification Code</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: #F7F8F9;
+        color: #1E232C;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 440px;
+        background: #FFFFFF;
+        border: 1px solid #E8ECF4;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(30, 35, 44, 0.08);
+        text-align: center;
+      }
+      .bar { height: 5px; background: #EA580C; }
+      .inner { padding: 34px 26px 28px; }
+      .badge {
+        width: 44px; height: 44px; margin: 0 auto 12px;
+        background: #1E232C; color: #EA580C; border-radius: 12px;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 900; font-size: 19px; letter-spacing: -0.04em;
+      }
+      h1 { margin: 0 0 6px; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+      .sub { margin: 0 0 22px; font-size: 15px; color: #64748B; }
+      .code-box {
+        background: #F4F6F8;
+        border: 2px dashed #CBD5E1;
+        border-radius: 16px;
+        padding: 24px 14px;
+        margin-bottom: 20px;
+      }
+      .code {
+        font-family: 'SFMono-Regular', Consolas, Menlo, monospace;
+        font-size: 48px;
+        font-weight: 800;
+        letter-spacing: 10px;
+        padding-left: 10px;
+        color: #1E232C;
+        user-select: all;
+        -webkit-user-select: all;
+      }
+      .btn {
+        width: 100%;
+        border: 0;
+        border-radius: 12px;
+        padding: 15px 24px;
+        font-size: 16px;
+        font-weight: 800;
+        color: #FFFFFF;
+        background: #EA580C;
+        cursor: pointer;
+        transition: background 0.15s ease, transform 0.1s ease;
+      }
+      .btn:active { transform: scale(0.98); }
+      .btn.copied { background: #16A34A; }
+      .status {
+        margin: 14px 0 0;
+        min-height: 20px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #475569;
+      }
+      .status.ok { color: #15803D; }
+      .back {
+        display: inline-block;
+        margin-top: 18px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #64748B;
+        text-decoration: none;
+      }
+      .back:hover { color: #1E232C; text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="bar"></div>
+      <div class="inner">
+        <div class="badge">OQ</div>
+        <h1>OQ Biz</h1>
+        <p class="sub">Your verification code</p>
+        <div class="code-box">
+          <div id="codeDisplay" class="code">------</div>
+        </div>
+        <button id="copyBtn" type="button" class="btn">Copy Code</button>
+        <p id="statusMsg" class="status">Tap the button above to copy your 6-digit code.</p>
+        <a href="/" class="back">Return to OQ Biz</a>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var rawHash = (window.location.hash || '').replace(/^#/, '');
+        if (rawHash.indexOf('copy-otp=') === 0) {
+          rawHash = rawHash.slice('copy-otp='.length);
+        }
+        var code = rawHash.replace(/[^0-9]/g, '').slice(0, 8);
+        var displayEl = document.getElementById('codeDisplay');
+        var btnEl = document.getElementById('copyBtn');
+        var statusEl = document.getElementById('statusMsg');
+
+        if (code) {
+          displayEl.textContent = code;
+          try {
+            window.history.replaceState(null, '', '/copy-code');
+          } catch (e) {}
+        } else {
+          displayEl.textContent = '------';
+          btnEl.disabled = true;
+          statusEl.textContent = 'No verification code found. Open the Copy Code link from your email.';
+          return;
+        }
+
+        function markCopied() {
+          btnEl.textContent = 'Code Copied!';
+          btnEl.classList.add('copied');
+          statusEl.textContent = 'Copied! Switch back to OQ Biz and paste your code.';
+          statusEl.classList.add('ok');
+        }
+
+        function legacyCopy(text) {
+          try {
+            var ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.top = '-9999px';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            return Boolean(ok);
+          } catch (e) {
+            return false;
+          }
+        }
+
+        function copyNow(fromUserClick) {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+            navigator.clipboard.writeText(code).then(
+              function () { markCopied(); },
+              function () {
+                if (legacyCopy(code)) {
+                  markCopied();
+                } else if (fromUserClick) {
+                  statusEl.textContent = 'Press and hold the code above to copy.';
+                }
+              }
+            );
+          } else if (legacyCopy(code)) {
+            markCopied();
+          } else if (fromUserClick) {
+            statusEl.textContent = 'Press and hold the code above to copy.';
+          }
+        }
+
+        btnEl.addEventListener('click', function () { copyNow(true); });
+        copyNow(false);
+      })();
+    </script>
+  </body>
+</html>

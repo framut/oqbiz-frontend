@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Full-bleed solid Dark Teal background (#0A2E33) — 100% maskable, zero white border -->
+  <rect width="512" height="512" fill="#0A2E33" />
+
+  <!-- Subtle inner circular glow inside the central 80% maskable safe zone -->
+  <circle cx="256" cy="200" r="148" fill="#0F3F46" opacity="0.55" />
+
+  <!-- OQ Biz Multi-Faceted Teal Diamond Logo (Centered inside 80% maskable safe zone: x=156..356, y=82..282) -->
+  <g transform="translate(156, 82) scale(5)">
+    <!-- Top Facet -->
+    <polygon points="20,2 30,12 20,18 10,12" fill="#2DD4BF" />
+    <!-- Left Facet -->
+    <polygon points="2,20 12,10 18,20 12,30" fill="#14B8A6" />
+    <!-- Right Facet -->
+    <polygon points="38,20 28,10 22,20 28,30" fill="#0D9488" />
+    <!-- Bottom Facet -->
+    <polygon points="20,38 30,28 20,22 10,28" fill="#0F766E" />
+    <!-- Center Core Diamond -->
+    <polygon points="20,13 27,20 20,27 13,20" fill="#2DD4BF" />
+  </g>
+
+  <!-- Crisp Geometric Vector Wordmark: "OQ Biz" (Centered at y=318..386, well inside safe zone) -->
+  <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Letter 'O' (center x=142, y=350) -->
+    <rect x="116" y="318" width="52" height="64" rx="26" stroke-width="14" />
+
+    <!-- Letter 'Q' (center x=214, y=350) -->
+    <rect x="188" y="318" width="52" height="64" rx="26" stroke-width="14" />
+    <line x1="224" y1="366" x2="244" y2="386" stroke-width="14" />
+
+    <!-- Letter 'B' (x=278..320, y=318..382) -->
+    <path d="M278 318 V382 M278 318 H304 C314 318 320 324 320 333 C320 342 314 348 304 348 H278 M278 348 H307 C317 348 323 355 323 365 C323 375 317 382 307 382 H278" stroke-width="13" />
+
+    <!-- Letter 'i' (x=344, y=316..382) -->
+    <circle cx="344" cy="318" r="7.5" fill="#14B8A6" stroke="none" />
+    <line x1="344" y1="338" x2="344" y2="382" stroke-width="13" />
+
+    <!-- Letter 'z' (x=366..404, y=338..382) -->
+    <path d="M366 338 H402 L366 382 H404" stroke-width="13" />
+  </g>
+</svg>
